@@ -7,10 +7,51 @@ const isShopifyStorefront = Boolean(window.Shopify?.shop || /\.myshopify\.com$/i
 
 const entryPanels = $("[data-entry-panels]");
 const entryVideo = $("[data-entry-video]");
-const soundButton = $("[data-entry-sound]");
-const soundLabel = $("[data-entry-sound-label]");
+const entryAudio = $("[data-entry-audio]");
 
 if (entryVideo) entryVideo.volume = 0.82;
+if (entryAudio) entryAudio.volume = 0;
+
+let audioFadeFrame = 0;
+let hoverAudioWanted = false;
+
+const fadeEntryAudio = (targetVolume, duration = 420, pauseAfter = false) => {
+  if (!entryAudio) return;
+  window.cancelAnimationFrame(audioFadeFrame);
+  const startedAt = performance.now();
+  const startingVolume = entryAudio.volume;
+  const change = targetVolume - startingVolume;
+
+  const step = (now) => {
+    const progress = Math.min(1, (now - startedAt) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    entryAudio.volume = Math.max(0, Math.min(1, startingVolume + change * eased));
+
+    if (progress < 1) audioFadeFrame = window.requestAnimationFrame(step);
+    else if (pauseAfter && !hoverAudioWanted) entryAudio.pause();
+  };
+
+  audioFadeFrame = window.requestAnimationFrame(step);
+};
+
+const playHoverAudio = () => {
+  if (!entryAudio || !finePointer) return;
+  hoverAudioWanted = true;
+  entryAudio
+    .play()
+    .then(() => {
+      if (hoverAudioWanted) fadeEntryAudio(0.48, 520);
+      else entryAudio.pause();
+    })
+    .catch(() => {
+      // Browsers may require a prior user interaction before allowing sound.
+    });
+};
+
+const stopHoverAudio = () => {
+  hoverAudioWanted = false;
+  fadeEntryAudio(0, 340, true);
+};
 
 const playEntryVideo = () => {
   if (!entryVideo || reducedMotion) return;
@@ -22,20 +63,6 @@ const pauseEntryVideo = () => {
   entryVideo.pause();
 };
 
-const setSound = (enabled) => {
-  if (!entryVideo || !soundButton || !soundLabel) return;
-  entryVideo.muted = !enabled;
-  soundButton.setAttribute("aria-pressed", String(enabled));
-  soundButton.setAttribute("aria-label", enabled ? "Mute the SAAR film" : "Play the SAAR film with music");
-  soundButton.classList.toggle("is-on", enabled);
-  soundLabel.textContent = enabled ? "Music on · mute" : "Play film + music";
-  if (enabled) playEntryVideo();
-};
-
-soundButton?.addEventListener("click", () => {
-  setSound(entryVideo?.muted ?? true);
-});
-
 $$('[data-entry-panel]').forEach((panel) => {
   const side = panel.dataset.entryPanel;
   const activate = () => {
@@ -45,13 +72,23 @@ $$('[data-entry-panel]').forEach((panel) => {
     else pauseEntryVideo();
   };
 
-  panel.addEventListener("pointerenter", activate);
+  panel.addEventListener("pointerenter", () => {
+    activate();
+    if (side === "collection") playHoverAudio();
+    else stopHoverAudio();
+  });
   panel.addEventListener("focus", activate);
 });
 
 entryPanels?.addEventListener("pointerleave", () => {
   entryPanels.classList.remove("is-house-active", "is-collection-active");
   pauseEntryVideo();
+  stopHoverAudio();
+});
+
+window.addEventListener("pagehide", stopHoverAudio);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopHoverAudio();
 });
 
 if (!finePointer && !reducedMotion && entryVideo) {
@@ -77,10 +114,6 @@ const setMenu = (open) => {
 
 menuButton?.addEventListener("click", () => setMenu(menuButton.getAttribute("aria-expanded") !== "true"));
 $$('a', mobileMenu).forEach((link) => link.addEventListener("click", () => setMenu(false)));
-
-$(".announcement__close")?.addEventListener("click", () => {
-  document.body.classList.add("announcement-closed");
-});
 
 try {
   const cart = JSON.parse(localStorage.getItem("saar-prototype-cart-v2") || "[]");
