@@ -1,0 +1,634 @@
+/* SAAR Atelier — Shopify commerce layer */
+
+.no-js [data-menu-button] {
+  display: none !important;
+}
+
+body:not(.template-index) {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+body:not(.template-index) .site-header {
+  position: sticky;
+  top: 0;
+  color: var(--ink);
+  background: rgba(243, 239, 230, 0.94);
+  border-color: rgba(17, 19, 16, 0.14);
+  backdrop-filter: blur(18px);
+}
+
+body:not(.template-index) .mobile-menu {
+  color: var(--paper);
+}
+
+body:not(.template-index) #MainContent {
+  min-height: 68vh;
+}
+
+.shopify-shell {
+  width: min(1320px, calc(100vw - 80px));
+  margin-inline: auto;
+}
+
+.shopify-page {
+  padding-block: clamp(74px, 9vw, 140px);
+}
+
+.shopify-page-header {
+  margin-bottom: clamp(42px, 6vw, 86px);
+}
+
+.shopify-page-header h1,
+.shopify-product__details h1,
+.shopify-empty h1,
+.saar-password h1 {
+  max-width: 920px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(48px, 7vw, 108px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+}
+
+.shopify-page-header__copy {
+  max-width: 680px;
+  margin-top: 26px;
+}
+
+.shopify-kicker {
+  margin: 0 0 18px;
+  color: #8a7221;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+.shopify-rte {
+  color: rgba(17, 19, 16, 0.72);
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.75;
+}
+
+.shopify-rte h2,
+.shopify-rte h3 {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.shopify-rte h2 {
+  margin: 2.6em 0 0.7em;
+  font-size: clamp(34px, 4vw, 58px);
+}
+
+.shopify-rte h3 {
+  margin: 2em 0 0.6em;
+  font-size: clamp(26px, 3vw, 38px);
+}
+
+.shopify-rte a,
+.shopify-cart-item__copy a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.shopify-prose {
+  max-width: 820px;
+}
+
+.shopify-button,
+.shopify-product-form .shopify-payment-button__button {
+  display: inline-flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 24px;
+  border: 1px solid rgba(17, 19, 16, 0.3);
+  border-radius: 0;
+  color: var(--ink);
+  background: transparent;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 240ms ease, background 240ms ease, border-color 240ms ease, transform 240ms ease;
+}
+
+.shopify-button:hover,
+.shopify-product-form .shopify-payment-button__button:hover {
+  transform: translateY(-2px);
+}
+
+.shopify-button--primary,
+.shopify-product-form .shopify-payment-button__button {
+  color: var(--paper);
+  background: var(--emerald);
+  border-color: var(--emerald);
+}
+
+.shopify-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  transform: none;
+}
+
+.shopify-price,
+.saar-price {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 16px;
+}
+
+.saar-price__current {
+  font-weight: 650;
+}
+
+.saar-price__compare {
+  color: rgba(17, 19, 16, 0.48);
+}
+
+/* Product */
+.shopify-product {
+  padding-top: clamp(42px, 6vw, 90px);
+}
+
+.shopify-product__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(360px, 0.75fr);
+  gap: clamp(42px, 7vw, 110px);
+  align-items: start;
+}
+
+.shopify-product__media {
+  display: grid;
+  gap: 18px;
+}
+
+.shopify-product__media-item,
+.shopify-product__placeholder {
+  overflow: hidden;
+  margin: 0;
+  background: #e9e1d3;
+}
+
+.shopify-product__media-item img,
+.shopify-product__media-item video,
+.shopify-product__media-item model-viewer,
+.shopify-product__placeholder svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shopify-product__details {
+  position: sticky;
+  top: 126px;
+  padding-top: 24px;
+}
+
+.shopify-product__details h1 {
+  margin-bottom: 26px;
+  font-size: clamp(46px, 5vw, 82px);
+}
+
+.shopify-product__details > .saar-price {
+  margin-bottom: 38px;
+}
+
+.shopify-product-form {
+  display: grid;
+  gap: 14px;
+  padding-block: 32px;
+  border-top: 1px solid rgba(17, 19, 16, 0.18);
+  border-bottom: 1px solid rgba(17, 19, 16, 0.18);
+}
+
+.shopify-product-form label,
+.shopify-cart-item label {
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.shopify-product-form select,
+.shopify-product-form input,
+.shopify-search-form input,
+.shopify-cart-item input,
+.saar-password input {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid rgba(17, 19, 16, 0.24);
+  border-radius: 0;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.34);
+  font: inherit;
+}
+
+.shopify-product-form__row {
+  display: grid;
+  grid-template-columns: 1fr 90px;
+  align-items: center;
+  gap: 18px;
+  margin-block: 4px 8px;
+}
+
+.shopify-product-form__row input {
+  text-align: center;
+}
+
+.shopify-product-form .shopify-payment-button {
+  margin-top: 0;
+}
+
+.shopify-product-form .shopify-payment-button__button {
+  width: 100%;
+  margin: 0;
+}
+
+.shopify-product__description {
+  margin-top: 36px;
+}
+
+/* Collection and search */
+.shopify-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 34px);
+}
+
+.shopify-product-card {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgba(17, 19, 16, 0.14);
+  background: rgba(255, 255, 255, 0.18);
+  transition: transform 400ms var(--ease), box-shadow 400ms var(--ease), background 400ms ease;
+}
+
+.shopify-product-card:hover {
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: 0 28px 70px rgba(38, 29, 16, 0.13);
+  transform: translateY(-7px);
+}
+
+.shopify-product-card__image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(210, 175, 38, 0.22), transparent 40%),
+    linear-gradient(145deg, #142e26, #071713);
+}
+
+.shopify-product-card__image img,
+.shopify-product-card__image svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease);
+}
+
+.shopify-product-card:hover .shopify-product-card__image img {
+  transform: scale(1.035);
+}
+
+.shopify-product-card__content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px 10px 16px;
+}
+
+.shopify-product-card__content h2,
+.shopify-search-card h2,
+.shopify-cart-item h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(27px, 2.4vw, 38px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.shopify-product-card .shopify-kicker {
+  margin-bottom: 12px;
+  font-size: 9px;
+}
+
+.shopify-pagination {
+  display: flex;
+  justify-content: center;
+  padding-top: 54px;
+}
+
+.shopify-pagination .page,
+.shopify-pagination .next,
+.shopify-pagination .prev {
+  display: inline-flex;
+  min-width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(17, 19, 16, 0.16);
+}
+
+.shopify-search-form {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) auto;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.shopify-search-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.shopify-search-card {
+  padding: 30px;
+  border: 1px solid rgba(17, 19, 16, 0.16);
+}
+
+/* Cart */
+.shopify-cart-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.36fr);
+  gap: clamp(40px, 7vw, 110px);
+  align-items: start;
+}
+
+.shopify-cart-items {
+  border-top: 1px solid rgba(17, 19, 16, 0.18);
+}
+
+.shopify-cart-item {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 24px;
+  padding-block: 28px;
+  border-bottom: 1px solid rgba(17, 19, 16, 0.18);
+}
+
+.shopify-cart-item__image {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #e9e1d3;
+}
+
+.shopify-cart-item__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shopify-cart-item__copy {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.shopify-cart-item__copy p {
+  margin: 0;
+}
+
+.shopify-cart-item__copy input {
+  width: 82px;
+  min-height: 42px;
+}
+
+.shopify-cart-summary {
+  position: sticky;
+  top: 126px;
+  padding: 30px;
+  color: var(--paper);
+  background: var(--emerald);
+}
+
+.shopify-cart-summary > p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: 26px;
+}
+
+.shopify-cart-summary small {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.shopify-cart-summary__actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.shopify-cart-summary .shopify-button {
+  color: var(--paper);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.shopify-cart-summary .shopify-button--primary {
+  color: var(--emerald);
+  background: var(--paper);
+  border-color: var(--paper);
+}
+
+.shopify-empty {
+  grid-column: 1 / -1;
+  padding: clamp(50px, 8vw, 110px);
+  text-align: center;
+  border: 1px solid rgba(17, 19, 16, 0.16);
+}
+
+.shopify-empty h2 {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-size: clamp(34px, 5vw, 64px);
+  font-weight: 400;
+}
+
+.shopify-empty--full {
+  display: grid;
+  min-height: 70vh;
+  place-content: center;
+  border: 0;
+}
+
+.shopify-empty--full h1 {
+  margin-bottom: 20px;
+}
+
+.shopify-empty--full .shopify-button {
+  justify-self: center;
+  margin-top: 22px;
+}
+
+/* Footer */
+.saar-footer {
+  padding: 72px 0 26px;
+  color: var(--paper);
+  background: #071713;
+}
+
+.saar-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 50px;
+  padding-bottom: 68px;
+}
+
+.saar-footer__wordmark {
+  font-family: var(--serif);
+  font-size: clamp(52px, 7vw, 90px);
+  letter-spacing: 0.2em;
+  line-height: 1;
+}
+
+.saar-footer__grid p {
+  margin: 18px 0 0;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.saar-footer nav {
+  display: grid;
+  align-content: start;
+  gap: 13px;
+  min-width: 180px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.saar-footer__legal {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 22px;
+  color: rgba(255, 255, 255, 0.45);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Password */
+.saar-password-page {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--paper);
+  background:
+    radial-gradient(circle at 65% 30%, rgba(184, 154, 56, 0.22), transparent 28%),
+    #071713;
+  font-family: var(--sans);
+}
+
+.saar-password {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+}
+
+.saar-password__card {
+  width: min(560px, 100%);
+  padding: clamp(36px, 7vw, 76px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(2, 12, 9, 0.42);
+  backdrop-filter: blur(18px);
+  text-align: center;
+}
+
+.saar-password h1 {
+  margin-inline: auto;
+  font-size: clamp(62px, 14vw, 110px);
+  letter-spacing: 0.15em;
+}
+
+.saar-password form {
+  display: grid;
+  gap: 12px;
+  margin-top: 30px;
+  text-align: left;
+}
+
+.saar-password input {
+  color: var(--paper);
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 980px) {
+  .shopify-shell {
+    width: min(100% - 44px, 1320px);
+  }
+
+  .shopify-product__grid,
+  .shopify-cart-form {
+    grid-template-columns: 1fr;
+  }
+
+  .shopify-product__details,
+  .shopify-cart-summary {
+    position: static;
+  }
+
+  .shopify-product-grid,
+  .shopify-search-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .shopify-shell {
+    width: min(100% - 28px, 1320px);
+  }
+
+  .shopify-page {
+    padding-block: 58px 82px;
+  }
+
+  .shopify-product-grid,
+  .shopify-search-results,
+  .shopify-search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .shopify-product-card__content {
+    display: grid;
+  }
+
+  .shopify-cart-item {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+
+  .shopify-cart-item > strong {
+    grid-column: 2;
+  }
+
+  .saar-footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .saar-footer__legal {
+    display: grid;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shopify-product-card,
+  .shopify-product-card__image img,
+  .shopify-button {
+    transition: none;
+  }
+}
