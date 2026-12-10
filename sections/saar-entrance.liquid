@@ -1,0 +1,90 @@
+{% liquid
+  assign house_url = section.settings.house_url | default: '/pages/our-essence'
+  assign collection_url = section.settings.collection_url | default: routes.all_products_collection_url
+%}
+
+<section class="entry-hero" aria-labelledby="entry-title-{{ section.id }}" data-entry-hero>
+  <h1 class="sr-only" id="entry-title-{{ section.id }}">{{ section.settings.accessible_heading }}</h1>
+
+  <div class="entry-panels" data-entry-panels>
+    <a
+      class="entry-panel entry-panel--house"
+      href="{{ house_url }}"
+      data-entry-panel="house"
+      aria-label="{{ section.settings.house_link_label | escape }}"
+    >
+      <span class="entry-house__velvet" aria-hidden="true"></span>
+      <span class="entry-house__window" aria-hidden="true"></span>
+      <span class="entry-house__brass" aria-hidden="true"></span>
+      <span class="entry-house__monogram" aria-hidden="true">S</span>
+      <span class="entry-panel__shade" aria-hidden="true"></span>
+      <span class="entry-panel__content">
+        <span class="entry-panel__eyebrow">{{ section.settings.house_eyebrow }}</span>
+        <strong>{{ section.settings.house_heading | newline_to_br }}</strong>
+        <span class="entry-panel__link">{{ section.settings.house_link_label }}</span>
+      </span>
+    </a>
+
+    <a
+      class="entry-panel entry-panel--collection"
+      href="{{ collection_url }}"
+      data-entry-panel="collection"
+      aria-label="{{ section.settings.collection_link_label | escape }}"
+    >
+      <video
+        class="entry-panel__video"
+        data-entry-video
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="{{ 'saar-khwab-entry-poster.webp' | asset_url }}"
+        aria-hidden="true"
+      >
+        <source src="{{ 'saar-khwab-entry.mp4' | asset_url }}" type="video/mp4">
+      </video>
+      {% if section.settings.enable_hover_sound %}
+        <audio data-entry-audio loop preload="metadata" aria-hidden="true">
+          <source src="{{ 'saar-imitadora-hover.m4a' | asset_url }}" type="audio/mp4">
+        </audio>
+      {% endif %}
+      <span class="entry-panel__shade" aria-hidden="true"></span>
+      <span class="entry-panel__content">
+        <span class="entry-panel__eyebrow">{{ section.settings.collection_eyebrow }}</span>
+        <strong>{{ section.settings.collection_heading | newline_to_br }}</strong>
+        <span class="entry-panel__link">{{ section.settings.collection_link_label }}</span>
+      </span>
+    </a>
+  </div>
+
+  <div class="entry-brand" aria-hidden="true">
+    <span class="entry-brand__word">SAAR</span>
+    <span class="entry-brand__tagline">{{ section.settings.tagline }}</span>
+    <span class="entry-brand__statement">{{ section.settings.statement }}</span>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SAAR entrance",
+  "tag": "section",
+  "class": "saar-entrance-section",
+  "settings": [
+    { "type": "text", "id": "accessible_heading", "label": "Accessible heading", "default": "Modern Indian fragrance, distilled from memory." },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "WEAR THE ESSENCE" },
+    { "type": "text", "id": "statement", "label": "Statement", "default": "MODERN INDIAN FRAGRANCE · DISTILLED FROM MEMORY" },
+    { "type": "header", "content": "House panel" },
+    { "type": "text", "id": "house_eyebrow", "label": "Eyebrow", "default": "THE HOUSE" },
+    { "type": "textarea", "id": "house_heading", "label": "Heading", "default": "Every fragrance\nbegins as a memory." },
+    { "type": "text", "id": "house_link_label", "label": "Link label", "default": "Discover why SAAR exists" },
+    { "type": "url", "id": "house_url", "label": "Link" },
+    { "type": "header", "content": "Collection panel" },
+    { "type": "text", "id": "collection_eyebrow", "label": "Eyebrow", "default": "THE COLLECTION" },
+    { "type": "textarea", "id": "collection_heading", "label": "Heading", "default": "Find the feeling\nyou want to wear." },
+    { "type": "text", "id": "collection_link_label", "label": "Link label", "default": "Enter the collection" },
+    { "type": "url", "id": "collection_url", "label": "Link" },
+    { "type": "checkbox", "id": "enable_hover_sound", "label": "Enable hover soundtrack", "default": true }
+  ],
+  "presets": [{ "name": "SAAR entrance" }]
+}
+{% endschema %}

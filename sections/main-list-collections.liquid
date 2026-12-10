@@ -1,0 +1,26 @@
+<section class="shopify-page">
+  <header class="shopify-shell shopify-page-header">
+    <p class="shopify-kicker">SAAR</p>
+    <h1>Collections</h1>
+  </header>
+  <div class="shopify-shell shopify-product-grid">
+    {% for collection in collections %}
+      {% unless collection.handle == 'frontpage' %}
+        <article class="shopify-product-card">
+          <a class="shopify-product-card__image" href="{{ collection.url }}">
+            {% if collection.featured_image %}
+              {{ collection.featured_image | image_url: width: 1000 | image_tag: loading: 'lazy', alt: collection.title }}
+            {% else %}
+              {{ 'collection-1' | placeholder_svg_tag }}
+            {% endif %}
+          </a>
+          <div class="shopify-product-card__content"><h2><a href="{{ collection.url }}">{{ collection.title }}</a></h2></div>
+        </article>
+      {% endunless %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Collection list", "settings": [] }
+{% endschema %}

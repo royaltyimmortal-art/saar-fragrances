@@ -1,0 +1,31 @@
+<section class="shopify-page">
+  <header class="shopify-shell shopify-page-header">
+    <p class="shopify-kicker">Discover</p>
+    <h1>Search SAAR</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="shopify-search-form">
+      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search fragrances">
+      <button class="shopify-button shopify-button--primary" type="submit">Search</button>
+    </form>
+  </header>
+
+  {% if search.performed %}
+    {% paginate search.results by 12 %}
+      <div class="shopify-shell shopify-search-results">
+        {% for item in search.results %}
+          <article class="shopify-search-card">
+            <p class="shopify-kicker">{{ item.object_type }}</p>
+            <h2><a href="{{ item.url }}">{{ item.title }}</a></h2>
+            <p>{{ item.content | strip_html | truncatewords: 24 }}</p>
+          </article>
+        {% else %}
+          <div class="shopify-empty"><h2>No results found.</h2></div>
+        {% endfor %}
+      </div>
+      {% if paginate.pages > 1 %}<nav class="shopify-pagination">{{ paginate | default_pagination }}</nav>{% endif %}
+    {% endpaginate %}
+  {% endif %}
+</section>
+
+{% schema %}
+{ "name": "Search", "settings": [] }
+{% endschema %}

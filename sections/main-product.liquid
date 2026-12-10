@@ -1,0 +1,75 @@
+{% liquid
+  assign current_variant = product.selected_or_first_available_variant
+%}
+
+<section class="shopify-page shopify-product" data-section-id="{{ section.id }}">
+  <div class="shopify-shell shopify-product__grid">
+    <div class="shopify-product__media">
+      {% if product.media.size > 0 %}
+        {% for media in product.media %}
+          <figure class="shopify-product__media-item">
+            {% case media.media_type %}
+              {% when 'image' %}
+                {{ media.preview_image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '480, 720, 960, 1200, 1600', sizes: '(min-width: 900px) 55vw, 100vw', alt: product.title }}
+              {% else %}
+                {{ media | media_tag: image_size: '1200x', controls: true }}
+            {% endcase %}
+          </figure>
+        {% endfor %}
+      {% else %}
+        <div class="shopify-product__placeholder">{{ 'product-1' | placeholder_svg_tag }}</div>
+      {% endif %}
+    </div>
+
+    <div class="shopify-product__details">
+      {% if section.settings.show_vendor and product.vendor != blank %}
+        <p class="shopify-kicker">{{ product.vendor }}</p>
+      {% endif %}
+      <h1>{{ product.title }}</h1>
+      {% render 'price', product: product %}
+
+      {% form 'product', product, class: 'shopify-product-form', data-product-form: '' %}
+        {% unless product.has_only_default_variant %}
+          <label for="Variant-{{ section.id }}">Choose your expression</label>
+          <select id="Variant-{{ section.id }}" name="id">
+            {% for variant in product.variants %}
+              <option
+                value="{{ variant.id }}"
+                {% if variant == current_variant %}selected{% endif %}
+                {% unless variant.available %}disabled{% endunless %}
+              >
+                {{ variant.title }} — {{ variant.price | money }}{% unless variant.available %} — Sold out{% endunless %}
+              </option>
+            {% endfor %}
+          </select>
+        {% else %}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {% endunless %}
+
+        <div class="shopify-product-form__row">
+          <label for="Quantity-{{ section.id }}">Quantity</label>
+          <input id="Quantity-{{ section.id }}" type="number" name="quantity" min="1" value="1">
+        </div>
+
+        <button class="shopify-button shopify-button--primary" type="submit" name="add" {% unless current_variant.available %}disabled{% endunless %}>
+          {% if current_variant.available %}Add to bag{% else %}Sold out{% endif %}
+        </button>
+        {{ form | payment_button }}
+      {% endform %}
+
+      {% if section.settings.show_description and product.description != blank %}
+        <div class="shopify-rte shopify-product__description">{{ product.description }}</div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": false },
+    { "type": "checkbox", "id": "show_description", "label": "Show description", "default": true }
+  ]
+}
+{% endschema %}

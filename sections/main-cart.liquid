@@ -1,0 +1,51 @@
+<section class="shopify-page shopify-cart">
+  <div class="shopify-shell shopify-page-header">
+    <p class="shopify-kicker">Your selection</p>
+    <h1>Bag</h1>
+  </div>
+
+  <div class="shopify-shell">
+    {% if cart.item_count > 0 %}
+      <form action="{{ routes.cart_url }}" method="post" class="shopify-cart-form">
+        <div class="shopify-cart-items">
+          {% for item in cart.items %}
+            <article class="shopify-cart-item">
+              <a href="{{ item.url }}" class="shopify-cart-item__image">
+                {% if item.image %}
+                  {{ item.image | image_url: width: 360 | image_tag: loading: 'lazy', alt: item.product.title }}
+                {% endif %}
+              </a>
+              <div class="shopify-cart-item__copy">
+                <h2><a href="{{ item.url }}">{{ item.product.title }}</a></h2>
+                {% unless item.product.has_only_default_variant %}<p>{{ item.variant.title }}</p>{% endunless %}
+                <p>{{ item.final_price | money }}</p>
+                <label for="Updates-{{ item.key }}">Quantity</label>
+                <input id="Updates-{{ item.key }}" type="number" name="updates[]" min="0" value="{{ item.quantity }}">
+                <a href="{{ item.url_to_remove }}">Remove</a>
+              </div>
+              <strong>{{ item.final_line_price | money }}</strong>
+            </article>
+          {% endfor %}
+        </div>
+
+        <div class="shopify-cart-summary">
+          <p>Subtotal <strong>{{ cart.total_price | money }}</strong></p>
+          <small>Taxes and shipping calculated at checkout.</small>
+          <div class="shopify-cart-summary__actions">
+            <button class="shopify-button" type="submit" name="update">Update bag</button>
+            <button class="shopify-button shopify-button--primary" type="submit" name="checkout">Checkout</button>
+          </div>
+        </div>
+      </form>
+    {% else %}
+      <div class="shopify-empty">
+        <h2>Your bag is waiting for a memory.</h2>
+        <a class="shopify-button shopify-button--primary" href="{{ routes.all_products_collection_url }}">Explore the collection</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

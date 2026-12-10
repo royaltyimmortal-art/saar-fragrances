@@ -1,0 +1,63 @@
+{% liquid
+  assign collection_url = section.settings.collection_url | default: routes.all_products_collection_url
+  assign essence_url = section.settings.essence_url | default: '/pages/our-essence'
+  assign finder_url = section.settings.finder_url | default: '/pages/scent-finder'
+  assign promise_url = section.settings.promise_url | default: '/pages/our-promise'
+%}
+
+<header class="site-header saar-shopify-header" id="site-header" data-saar-header>
+  <a class="wordmark" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">SAAR</a>
+
+  <nav class="desktop-nav" aria-label="Primary navigation">
+    <a href="{{ collection_url }}">{{ section.settings.collection_label }}</a>
+    <a href="{{ finder_url }}">{{ section.settings.finder_label }}</a>
+    <a href="{{ essence_url }}">{{ section.settings.essence_label }}</a>
+    <a href="{{ promise_url }}">{{ section.settings.promise_label }}</a>
+  </nav>
+
+  <div class="header-actions">
+    <a class="text-button header-find" href="{{ finder_url }}">Scent finder</a>
+    <a class="bag-button" href="{{ routes.cart_url }}" aria-label="Open bag">
+      Bag <span class="bag-count" data-cart-count>{{ cart.item_count }}</span>
+    </a>
+    <button
+      class="menu-button"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-button
+    >
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" data-mobile-menu>
+  <div class="mobile-menu__inner">
+    <p class="eyebrow">Explore SAAR</p>
+    <nav aria-label="Mobile navigation">
+      <a href="{{ collection_url }}">{{ section.settings.collection_label }} <span>01</span></a>
+      <a href="{{ finder_url }}">{{ section.settings.finder_label }} <span>02</span></a>
+      <a href="{{ essence_url }}">{{ section.settings.essence_label }} <span>03</span></a>
+      <a href="{{ promise_url }}">{{ section.settings.promise_label }} <span>04</span></a>
+    </nav>
+    <p class="mobile-menu__note">Three moods. One essence.</p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SAAR header",
+  "settings": [
+    { "type": "text", "id": "collection_label", "label": "Collection label", "default": "The collection" },
+    { "type": "url", "id": "collection_url", "label": "Collection link" },
+    { "type": "text", "id": "finder_label", "label": "Finder label", "default": "Find your SAAR" },
+    { "type": "url", "id": "finder_url", "label": "Finder link" },
+    { "type": "text", "id": "essence_label", "label": "Essence label", "default": "Our essence" },
+    { "type": "url", "id": "essence_url", "label": "Essence link" },
+    { "type": "text", "id": "promise_label", "label": "Promise label", "default": "Our promise" },
+    { "type": "url", "id": "promise_url", "label": "Promise link" }
+  ]
+}
+{% endschema %}

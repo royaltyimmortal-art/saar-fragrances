@@ -1,0 +1,28 @@
+<footer class="saar-footer">
+  <div class="shopify-shell saar-footer__grid">
+    <div>
+      <a class="saar-footer__wordmark" href="{{ routes.root_url }}">SAAR</a>
+      <p>{{ section.settings.tagline }}</p>
+    </div>
+    <nav aria-label="Footer navigation">
+      <a href="{{ routes.all_products_collection_url }}">Shop</a>
+      <a href="/pages/our-essence">Our essence</a>
+      <a href="/pages/contact">Contact</a>
+      <a href="{{ routes.cart_url }}">Bag</a>
+    </nav>
+  </div>
+  <div class="shopify-shell saar-footer__legal">
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+    <span>{{ section.settings.origin }}</span>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "SAAR footer",
+  "settings": [
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Wear the essence." },
+    { "type": "text", "id": "origin", "label": "Origin line", "default": "Crafted in Kannauj, India" }
+  ]
+}
+{% endschema %}
