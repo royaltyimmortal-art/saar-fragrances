@@ -1,0 +1,16 @@
+{
+  "current": {
+    "color_emerald": "#112821",
+    "color_gold": "#b89a38",
+    "color_paper": "#f3efe6",
+    "color_ink": "#111310"
+  },
+  "presets": {
+    "SAAR Atelier": {
+      "color_emerald": "#112821",
+      "color_gold": "#b89a38",
+      "color_paper": "#f3efe6",
+      "color_ink": "#111310"
+    }
+  }
+}

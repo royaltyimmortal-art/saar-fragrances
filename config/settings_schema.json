@@ -1,0 +1,39 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "SAAR Atelier",
+    "theme_version": "1.0.0",
+    "theme_author": "SAAR Fragrances",
+    "theme_documentation_url": "https://royaltyimmortal-art.github.io/saar-fragrances/",
+    "theme_support_url": "https://github.com/royaltyimmortal-art/saar-fragrances"
+  },
+  {
+    "name": "Brand colours",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_emerald",
+        "label": "Emerald",
+        "default": "#112821"
+      },
+      {
+        "type": "color",
+        "id": "color_gold",
+        "label": "Antique gold",
+        "default": "#b89a38"
+      },
+      {
+        "type": "color",
+        "id": "color_paper",
+        "label": "Paper",
+        "default": "#f3efe6"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Ink",
+        "default": "#111310"
+      }
+    ]
+  }
+]
