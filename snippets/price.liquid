@@ -1,0 +1,12 @@
+{% liquid
+  assign target = product.selected_or_first_available_variant
+  assign compare_at_price = target.compare_at_price
+  assign price = target.price | default: 1999
+%}
+
+<div class="saar-price" data-price>
+  <span class="saar-price__current">{{ price | money }}</span>
+  {% if compare_at_price > price %}
+    <s class="saar-price__compare">{{ compare_at_price | money }}</s>
+  {% endif %}
+</div>
