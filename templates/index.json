@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "saar-entrance",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}
