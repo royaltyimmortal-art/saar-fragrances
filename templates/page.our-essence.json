@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "saar-experience",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}
