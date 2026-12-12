@@ -5210,6 +5210,15 @@ body.entry-only.is-locked { overflow: hidden; }
 
 body.entry-only main { height: calc(100svh - 31px); }
 body.entry-only.announcement-closed main { height: 100svh; }
+
+/* Shopify wraps every JSON-template section in its own .shopify-section
+   element. Carry the viewport height through that wrapper so the two entry
+   panels keep their intended 42/58 layout instead of collapsing to zero. */
+body.entry-only .saar-entrance-section {
+  height: 100%;
+  min-height: 0;
+}
+
 body.entry-only .entry-hero {
   height: 100%;
   min-height: 0;
