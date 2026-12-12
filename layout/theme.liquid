@@ -1,3 +1,14 @@
+{% liquid
+  assign saar_experience_page = false
+  assign saar_experience_variant = ''
+  if request.page_type == 'collection'
+    assign saar_experience_page = true
+    assign saar_experience_variant = 'collection'
+  elsif request.page_type == 'page' and page.handle == 'our-essence'
+    assign saar_experience_page = true
+    assign saar_experience_variant = 'house'
+  endif
+%}
 <!doctype html>
 <html class="no-js" lang="{{ request.locale.iso_code }}">
   <head>
@@ -35,16 +46,20 @@
     <script src="{{ 'shopify-theme.js' | asset_url }}" defer></script>
   </head>
 
-  <body class="template-{{ request.page_type | handle }}{% if request.page_type == 'index' %} entry-only announcement-closed{% endif %}">
-    <a class="skip-link" href="#MainContent">Skip to content</a>
-    {% section 'saar-header' %}
-
-    <main id="MainContent" role="main" tabindex="-1">
+  <body class="template-{{ request.page_type | handle }}{% if request.page_type == 'index' %} entry-only announcement-closed{% elsif saar_experience_page %} subpage subpage--{{ saar_experience_variant }}{% endif %}">
+    {% if saar_experience_page %}
       {{ content_for_layout }}
-    </main>
+    {% else %}
+      <a class="skip-link" href="#MainContent">Skip to content</a>
+      {% section 'saar-header' %}
 
-    {% unless request.page_type == 'index' %}
-      {% section 'saar-footer' %}
-    {% endunless %}
+      <main id="MainContent" role="main" tabindex="-1">
+        {{ content_for_layout }}
+      </main>
+
+      {% unless request.page_type == 'index' %}
+        {% section 'saar-footer' %}
+      {% endunless %}
+    {% endif %}
   </body>
 </html>
