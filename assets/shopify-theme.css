@@ -4,12 +4,12 @@
   display: none !important;
 }
 
-body:not(.template-index) {
+body:not(.template-index):not(.subpage) {
   color: var(--ink);
   background: var(--paper);
 }
 
-body:not(.template-index) .site-header {
+body:not(.template-index):not(.subpage) .site-header {
   position: sticky;
   top: 0;
   color: var(--ink);
@@ -18,11 +18,11 @@ body:not(.template-index) .site-header {
   backdrop-filter: blur(18px);
 }
 
-body:not(.template-index) .mobile-menu {
+body:not(.template-index):not(.subpage) .mobile-menu {
   color: var(--paper);
 }
 
-body:not(.template-index) #MainContent {
+body:not(.template-index):not(.subpage) #MainContent {
   min-height: 68vh;
 }
 

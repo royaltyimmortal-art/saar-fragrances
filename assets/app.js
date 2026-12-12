@@ -428,8 +428,13 @@ $$('[data-cart-close]').forEach((button) => {
   });
 });
 
-$("[data-prototype-checkout]").addEventListener("click", () => {
-  toast("Prototype only — secure Shopify checkout will connect here at launch.");
+const checkoutButton = $("[data-prototype-checkout]");
+checkoutButton?.addEventListener("click", () => {
+  if (isShopifyStorefront) {
+    window.location.assign("/checkout");
+    return;
+  }
+  toast("Secure checkout is available on the Shopify storefront.");
 });
 
 document.addEventListener("keydown", (event) => {
@@ -497,14 +502,16 @@ $("[data-quiz-reset]").addEventListener("click", () => {
   showQuizStep(1);
 });
 
-// Honest prototype signup
-$("[data-signup-form]").addEventListener("submit", (event) => {
+// Shopify uses the native customer form. Retain this only for offline previews.
+const prototypeSignup = $("[data-signup-form]");
+prototypeSignup?.addEventListener("submit", (event) => {
+  if (isShopifyStorefront) return;
   event.preventDefault();
   const form = event.currentTarget;
   const email = new FormData(form).get("email");
   localStorage.setItem("saar-prototype-email", String(email));
   form.reset();
-  toast("You’re on the prototype founding list. Shopify Email will replace this at launch.");
+  toast("You’re on the founding list.");
 });
 
 // Keep FAQ interaction composed: one answer at a time.
