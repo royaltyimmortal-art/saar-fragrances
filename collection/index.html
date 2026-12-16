@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="./assets/motion-v2.css"><script src="./assets/motion-v2.js" defer></script></head>
 
   <body class="subpage subpage--collection">
-    <a class="skip-link" href="collection/#main-content">Skip to content</a>
+    <a class="skip-link" href="collection/index.html#main-content">Skip to content</a>
 
     <div class="announcement" role="note">
       <p>THE FIRST CHAPTER · THREE EXPRESSIONS · SAAR</p>
@@ -45,14 +45,12 @@
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="collection/index.html">The collection</a>
         <a href="finder.html">Find your SAAR</a>
-        <a href="house/index.html">Our essence</a>
-        <a href="collection/#proof">Our promise</a>
+        <a href="house/index.html">The House</a>
+        <a href="collection/index.html#proof">Our promise</a>
       </nav>
 
       <div class="header-actions">
-        <button class="text-button header-find" type="button" data-scroll-to="finder">
-          Scent finder
-        </button>
+        <a class="text-button header-find" href="finder.html">Scent finder</a>
         <button class="bag-button" type="button" data-cart-open aria-label="Open bag">
           Bag <span class="bag-count" data-cart-count>0</span>
         </button>
@@ -74,8 +72,8 @@
         <nav aria-label="Mobile navigation">
           <a href="collection/index.html">The collection <span>01</span></a>
           <a href="finder.html">Find your SAAR <span>02</span></a>
-          <a href="house/index.html">Our essence <span>03</span></a>
-          <a href="collection/#proof">Our promise <span>04</span></a>
+          <a href="house/index.html">The House <span>03</span></a>
+          <a href="collection/index.html#proof">Our promise <span>04</span></a>
         </nav>
         <p class="mobile-menu__note">Three moods. One essence.</p>
       </div>
@@ -337,71 +335,6 @@
         </div>
       </section>
 
-      <section class="finder" id="finder" aria-labelledby="finder-title">
-        <div class="finder__glow" aria-hidden="true"></div>
-        <div class="finder__inner shell">
-          <div class="finder__intro reveal">
-            <p class="eyebrow eyebrow--light">A 30-SECOND INSTINCT TEST</p>
-            <h2 id="finder-title">Find the feeling<br />you want to leave behind.</h2>
-            <p>
-              No ingredient knowledge needed. Choose what feels like you and we’ll introduce your
-              closest SAAR.
-            </p>
-            <div class="finder__progress" aria-hidden="true">
-              <span class="is-active"></span><span></span><span></span>
-            </div>
-          </div>
-
-          <div class="quiz reveal reveal--delay" data-quiz>
-            <div class="quiz__step is-active" data-quiz-step="1">
-              <p class="quiz__count">01 / 03</p>
-              <h3>What should your fragrance feel like?</h3>
-              <div class="quiz__options">
-                <button type="button" data-quiz-answer="khwab"><span>Soft comfort</span><small>warm · enveloping</small></button>
-                <button type="button" data-quiz-answer="sukoon"><span>Open air</span><small>clear · effortless</small></button>
-                <button type="button" data-quiz-answer="iraada"><span>Quiet resolve</span><small>distinct · grounded</small></button>
-              </div>
-            </div>
-
-            <div class="quiz__step" data-quiz-step="2" hidden>
-              <p class="quiz__count">02 / 03</p>
-              <h3>Where do you imagine wearing it most?</h3>
-              <div class="quiz__options">
-                <button type="button" data-quiz-answer="sukoon"><span>Bright mornings</span><small>easy · clean</small></button>
-                <button type="button" data-quiz-answer="iraada"><span>Focused afternoons</span><small>composed · present</small></button>
-                <button type="button" data-quiz-answer="khwab"><span>Slow evenings</span><small>close · magnetic</small></button>
-              </div>
-            </div>
-
-            <div class="quiz__step" data-quiz-step="3" hidden>
-              <p class="quiz__count">03 / 03</p>
-              <h3>How should people remember your presence?</h3>
-              <div class="quiz__options">
-                <button type="button" data-quiz-answer="khwab"><span>Inviting</span><small>a soft pull</small></button>
-                <button type="button" data-quiz-answer="sukoon"><span>Unforced</span><small>a clear calm</small></button>
-                <button type="button" data-quiz-answer="iraada"><span>Unmistakable</span><small>a grounded signature</small></button>
-              </div>
-            </div>
-
-            <div class="quiz__result" data-quiz-result hidden aria-live="polite">
-              <p class="quiz__count">YOUR SAAR</p>
-              <div class="quiz__result-layout">
-                <div class="quiz__mini-bottle" data-result-visual></div>
-                <div>
-                  <p class="eyebrow">THE CLOSEST MATCH</p>
-                  <h3 data-result-name>Sukoon</h3>
-                  <p data-result-copy></p>
-                  <div class="quiz__result-actions">
-                    <button class="button button--light" type="button" data-result-view>Meet this scent</button>
-                    <button class="link-button link-button--light" type="button" data-quiz-reset>Retake</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="moods section" aria-labelledby="moods-title">
         <div class="shell">
           <div class="section-heading section-heading--compact reveal">
@@ -429,28 +362,6 @@
               <span class="mood-panel__body"><strong>Iraada</strong><small>resolve, without noise</small></span>
             </button>
           </div>
-        </div>
-      </section>
-
-      <section class="essence" id="essence" aria-labelledby="essence-title">
-        <div class="essence__image reveal" aria-hidden="true">
-          <span class="essence__ring essence__ring--one"></span>
-          <span class="essence__ring essence__ring--two"></span>
-          <span class="essence__drop"></span>
-          <span class="essence__shadow"></span>
-        </div>
-        <div class="essence__copy reveal reveal--delay">
-          <p class="eyebrow">OUR ESSENCE</p>
-          <h2 id="essence-title">Not a borrowed idea of luxury.</h2>
-          <p class="essence__lead">
-            SAAR is being built as a modern Indian perfume house: emotionally familiar, visually
-            restrained and distinct enough to be remembered.
-          </p>
-          <p>
-            The name means essence — what remains after everything unnecessary is removed. That is
-            the standard for the scent, the bottle and every interaction around it.
-          </p>
-          <a class="link-button" href="collection/#proof">See what we will disclose <span>↓</span></a>
         </div>
       </section>
 
@@ -586,12 +497,12 @@
             <p>EXPLORE</p>
             <a href="collection/index.html">The collection</a>
             <a href="finder.html">Scent finder</a>
-            <a href="house/index.html">Our essence</a>
+            <a href="house/index.html">The House</a>
           </div>
           <div>
             <p>ASSISTANCE</p>
-            <a href="collection/#proof">Our promise</a>
-            <a href="collection/#faq-title">FAQs</a>
+            <a href="collection/index.html#proof">Our promise</a>
+            <a href="collection/index.html#faq-title">FAQs</a>
             <button type="button" data-cart-open>View bag</button>
           </div>
           <div>
@@ -681,4 +592,5 @@
     <div class="toast" role="status" aria-live="polite" data-toast></div>
   </body>
 </html>
+
 
