@@ -442,61 +442,6 @@ if (!isShopifyStorefront && new URLSearchParams(window.location.search).get("bag
   openCart();
 }
 
-// Scent finder
-const quizSteps = $$("[data-quiz-step]");
-const progressSteps = $$(".finder__progress span");
-const resultPanel = $("[data-quiz-result]");
-const quizScores = { khwab: 0, sukoon: 0, iraada: 0 };
-let quizStep = 1;
-let quizResult = "sukoon";
-
-function showQuizStep(step) {
-  quizSteps.forEach((panel) => {
-    const active = Number(panel.dataset.quizStep) === step;
-    panel.hidden = !active;
-    panel.classList.toggle("is-active", active);
-    if (active) {
-      panel.classList.remove("is-entering");
-      requestAnimationFrame(() => panel.classList.add("is-entering"));
-    }
-  });
-  progressSteps.forEach((line, index) => line.classList.toggle("is-active", index < step));
-}
-
-function showQuizResult() {
-  quizSteps.forEach((panel) => (panel.hidden = true));
-  quizResult = Object.entries(quizScores).sort((a, b) => b[1] - a[1])[0][0];
-  const product = PRODUCTS[quizResult];
-
-  $("[data-result-name]").textContent = product.name;
-  $("[data-result-copy]").textContent = `${product.result} Current direction: ${product.accord}.`;
-  $("[data-result-visual]").innerHTML = bottleMarkup(product);
-  resultPanel.hidden = false;
-  resultPanel.classList.remove("is-entering");
-  requestAnimationFrame(() => resultPanel.classList.add("is-entering"));
-  progressSteps.forEach((line) => line.classList.add("is-active"));
-}
-
-$$('[data-quiz-answer]').forEach((button) => {
-  button.addEventListener("click", () => {
-    quizScores[button.dataset.quizAnswer] += 1;
-    if (quizStep < 3) {
-      quizStep += 1;
-      showQuizStep(quizStep);
-    } else {
-      showQuizResult();
-    }
-  });
-});
-
-$("[data-result-view]").addEventListener("click", () => openProduct(quizResult));
-$("[data-quiz-reset]").addEventListener("click", () => {
-  Object.keys(quizScores).forEach((key) => (quizScores[key] = 0));
-  quizStep = 1;
-  resultPanel.hidden = true;
-  showQuizStep(1);
-});
-
 // Honest prototype signup
 $("[data-signup-form]").addEventListener("submit", (event) => {
   event.preventDefault();
@@ -518,3 +463,4 @@ $$('.faq details').forEach((detail) => {
 });
 
 $("[data-year]").textContent = new Date().getFullYear();
+

@@ -1,0 +1,10 @@
+.entry-panel--house .house-entry-art{position:absolute;inset:0;background:url('./house-stage.webp') center/cover no-repeat;opacity:.7;pointer-events:none;transition:opacity .8s,transform 1.5s;transform:scale(1.02);z-index:0}
+.entry-panel--house:hover .house-entry-art,.entry-panel--house:focus-visible .house-entry-art{opacity:.95;transform:scale(1.06)}
+.entry-panel--house .entry-panel__content,.entry-panel--house .entry-panel__shade{z-index:1}
+@media(prefers-reduced-motion:reduce){.entry-panel--house .house-entry-art{transition:none;transform:none}}
+.entry-panel--house:has(.house-entry-art) .entry-house__velvet,
+.entry-panel--house:has(.house-entry-art) .entry-house__window,
+.entry-panel--house:has(.house-entry-art) .entry-house__brass,
+.entry-panel--house:has(.house-entry-art) .entry-house__monogram{display:none}
+.entry-panel--house .entry-panel__content{z-index:3}
+.entry-panel--house .entry-panel__shade{z-index:2}
