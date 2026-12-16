@@ -1,0 +1,6 @@
+/* Result stays visible until the visitor chooses an action. */
+body[data-scent] #experience{align-items:center}
+body[data-scent] #result{padding:32px;max-width:660px;background:rgba(13,27,22,.78);border:1px solid #bda574;backdrop-filter:blur(12px);margin:12px;border-radius:4px}
+body[data-scent="khwab"] .shade{background:linear-gradient(90deg,#341320aa,#25151b55)}
+body[data-scent="sukoon"] .shade{background:linear-gradient(90deg,#103a3bbb,#103a3b55)}
+body[data-scent="iraada"] .shade{background:linear-gradient(90deg,#462c12bb,#462c1255)}
