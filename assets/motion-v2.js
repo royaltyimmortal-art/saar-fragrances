@@ -24,12 +24,72 @@
     scents.forEach((p,i)=>{let b=document.createElement('button');b.textContent=p.name;b.type='button';b.onclick=()=>select(i);buttons.append(b);new Image().src=asset(p.id)});
     stage.querySelector('.saar-detail').onclick=()=>open(selected);select(0);
     document.addEventListener('click',e=>{const b=e.target.closest('[data-product]');const i=scents.findIndex(p=>p.id===b?.dataset.product);if(i>=0){e.preventDefault();e.stopImmediatePropagation();open(i)}},true);
-    const dialog=document.createElement('dialog');dialog.className='saar-ritual';dialog.innerHTML='<button class="saar-close" aria-label="Close product view">×</button><div class="saar-ritual__scroll"><div class="saar-ritual__visual"><img class="saar-closed" alt=""><img class="saar-open" alt=""></div><div class="saar-ritual__copy"><p class="saar-kicker">SAAR · 50 ML</p><h2></h2><p class="saar-notes"></p><p>₹2,499</p><button class="saar-add">Add to bag</button><p class="saar-feedback" role="status"></p></div></div>';
+    const dialog=document.createElement('dialog');
+    dialog.className='saar-ritual saar-reveal';
+    dialog.setAttribute('aria-label','Fragrance details');
+    dialog.innerHTML=`<button class="saar-close" aria-label="Close product view">×</button>
+      <div class="saar-reveal__scroll">
+        <div class="saar-reveal__visual" data-mode="closed">
+          <div class="saar-reveal__scene">
+            <img class="saar-reveal__closed" alt="">
+            <img class="saar-reveal__base" alt="">
+            <img class="saar-reveal__cap" alt="">
+          </div>
+          <div class="saar-exploded" aria-label="Illustrated bottle components">
+            <figure><img data-part="cap" alt=""><figcaption>01 · Crystal cap</figcaption></figure>
+            <figure><img data-part="atomizer" alt=""><figcaption>02 · Atomizer</figcaption></figure>
+            <figure><img data-part="bottle" alt=""><figcaption>03 · Glass flacon</figcaption></figure>
+          </div>
+        </div>
+        <div class="saar-reveal__controls" role="group" aria-label="Bottle view">
+          <button type="button" data-view="closed" aria-pressed="true">Bottle</button>
+          <button type="button" data-view="open" aria-pressed="false">Lift cap</button>
+          <button type="button" data-view="exploded" aria-pressed="false">Exploded view</button>
+        </div>
+        <div class="saar-ritual__copy"><p class="saar-kicker">SAAR · 50 ML</p>
+          <h2></h2><p class="saar-notes"></p><p>₹2,499</p>
+          <button class="saar-add">Add to bag</button><p class="saar-feedback" role="status"></p>
+        </div>
+      </div>`;
     document.body.append(dialog);
+    const visual=dialog.querySelector('.saar-reveal__visual');
+    const controls=[...dialog.querySelectorAll('[data-view]')];
+    const sceneAsset=(id,part)=>new URL('assets/'+id+'-'+part+'.webp',root).href;
+    let view='closed';
+    function setView(mode){
+      view=mode;
+      visual.dataset.mode=mode;
+      controls.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===mode)));
+      if(mode==='open'){
+        controls[1].textContent='Replay cap lift';
+      } else controls[1].textContent='Lift cap';
+    }
+    controls.forEach(b=>b.addEventListener('click',()=>{
+      const mode=b.dataset.view;
+      if(mode==='open' && view==='open'){
+        visual.classList.remove('saar-replay');
+        void visual.offsetWidth;
+        visual.classList.add('saar-replay');
+      } else {
+        visual.classList.remove('saar-replay');
+        setView(mode);
+      }
+    }));
     dialog.querySelector('.saar-close').onclick=()=>dialog.close();
-    const scroll=dialog.querySelector('.saar-ritual__scroll');
-    scroll.addEventListener('scroll',()=>{let progress=Math.min(1,scroll.scrollTop/Math.max(1,scroll.clientHeight*.55));dialog.style.setProperty('--open',String(progress))},{passive:true});
-    function open(i){selected=i;let p=scents[i];dialog.querySelector('h2').textContent=p.name;dialog.querySelector('.saar-notes').textContent=p.notes;dialog.querySelector('.saar-closed').src=asset(p.id);dialog.querySelector('.saar-open').src=asset(i===0?'khwab-open':p.id);dialog.querySelector('.saar-open').style.display=i===0?'':'none';dialog.querySelector('.saar-closed').alt='SAAR '+p.name;dialog.querySelector('.saar-feedback').textContent='';dialog.style.setProperty('--open','0');scroll.scrollTop=0;dialog.showModal()}
+    function open(i){
+      selected=i; const p=scents[i];
+      dialog.querySelector('h2').textContent=p.name;
+      dialog.querySelector('.saar-notes').textContent=p.notes;
+      dialog.querySelector('.saar-reveal__closed').src=asset(p.id);
+      dialog.querySelector('.saar-reveal__closed').alt='SAAR '+p.name+' bottle';
+      dialog.querySelector('.saar-reveal__base').src=sceneAsset(p.id,'reveal-base');
+      dialog.querySelector('.saar-reveal__cap').src=sceneAsset(p.id,'reveal-cap');
+      dialog.querySelectorAll('[data-part]').forEach(img=>{img.src=sceneAsset(p.id,'part-'+img.dataset.part)});
+      dialog.querySelector('.saar-feedback').textContent='';
+      visual.classList.remove('saar-replay');setView('closed');
+      dialog.querySelector('.saar-reveal__scroll').scrollTop=0;
+      dialog.showModal();
+    }
     dialog.querySelector('.saar-add').onclick=()=>{let p=scents[selected];const add=document.querySelector('[data-add="'+p.id+'"]');if(add){dialog.close();add.click();document.querySelector('[data-cart-open]')?.click()}else{dialog.querySelector('.saar-feedback').textContent='Shopping is available in the collection.'}};
   }
 })();
