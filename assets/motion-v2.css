@@ -1,0 +1,28 @@
+.entry-panel--collection{overflow:hidden;--mx:0px;--my:0px}
+.entry-panel--collection .saar-entry-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translate(var(--mx),var(--my)) scale(1.045);transition:transform .6s ease;z-index:0}
+.entry-panel--collection .entry-panel__video{opacity:0}
+.saar-mist{position:absolute;inset:-15%;pointer-events:none;background:radial-gradient(ellipse at 20% 40%,#e4d7bb55,transparent 45%),radial-gradient(ellipse at 80% 70%,#e4d7bb33,transparent 40%);filter:blur(22px);opacity:.5;animation:saar-drift 12s ease-in-out infinite alternate;transition:opacity 1.2s}
+.entry-panel--collection:hover .saar-mist,.entry-panel--collection:focus-visible .saar-mist{opacity:.08}
+@keyframes saar-drift{from{transform:translateX(-6%)}to{transform:translateX(6%) scale(1.08)}}
+.saar-motion{--tone:#512332;position:relative;display:grid;grid-template-columns:1.6fr 1fr;align-items:center;background:var(--tone);color:#f6eddb;min-height:65vh;overflow:hidden;transition:background 1s ease}
+.saar-motion__image{overflow:hidden;perspective:1000px;min-height:340px;height:100%}
+.saar-motion__image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s;transform:scale(1.01)}
+.saar-motion__image:hover img{transform:scale(1.035) rotateY(2deg)}
+.saar-motion__copy,.saar-ritual__copy{padding:clamp(24px,5vw,80px)}
+.saar-kicker{font:600 11px/1.4 Arial,sans-serif;letter-spacing:.22em;color:#dbc18c}
+.saar-motion h2,.saar-ritual h2{font:400 clamp(42px,6vw,90px)/1 Georgia,serif;margin:18px 0}
+.saar-motion p,.saar-ritual p{line-height:1.5}
+.saar-select{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.saar-select button,.saar-detail,.saar-add,.saar-close{font:500 14px Arial,sans-serif;border:1px solid #d4bd8b;color:#f8efdc;background:transparent;padding:12px 16px;cursor:pointer}
+.saar-select button[aria-pressed=true],.saar-detail:hover,.saar-add:hover{background:#d4bd8b;color:#15201a}
+.saar-ritual{width:min(1100px,96vw);max-width:none;max-height:92vh;padding:0;border:1px solid #b59b66;background:#10241b;color:#f8efdc;overflow:hidden}
+.saar-ritual::backdrop{background:#07130ed9;backdrop-filter:blur(6px)}
+.saar-close{position:absolute;z-index:2;top:12px;right:12px;background:#10241b;font-size:24px;padding:5px 13px}
+.saar-ritual__scroll{height:80vh;overflow:auto;overscroll-behavior:contain}
+.saar-ritual__visual{position:sticky;top:0;height:54vh;overflow:hidden;background:#0b1c14}
+.saar-ritual__visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.saar-open{opacity:var(--open,0)}
+.saar-ritual__copy{position:relative;background:#10241b;min-height:28vh}
+.saar-feedback:empty{display:none}
+@media(max-width:700px){.saar-motion{grid-template-columns:1fr}.saar-motion__image{min-height:0;height:40vh}.saar-motion__copy{padding:24px}.saar-ritual__visual{height:40vh}.saar-ritual__copy{padding:24px}}
+@media(prefers-reduced-motion:reduce){.saar-mist{animation:none}.saar-entry-still,.saar-motion__image img{transition:none}}
